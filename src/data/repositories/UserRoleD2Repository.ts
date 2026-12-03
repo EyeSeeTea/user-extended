@@ -5,6 +5,8 @@ import { PaginatedResponse } from "../../domain/entities/PaginatedResponse";
 import { UserRole } from "../../domain/entities/UserRole";
 import { apiToFuture } from "../../utils/futures";
 import { GetUserRolesParams, UserRoleRepository } from "../../domain/repositories/UserRoleRepository";
+import { LocaleCode } from "../../domain/entities/UserProps";
+import { D2Translation, getTranslatedProperty } from "./translations";
 
 export class UserRoleD2Repository implements UserRoleRepository {
     constructor(private api: D2Api) {}
@@ -66,7 +68,7 @@ export class UserRoleD2Repository implements UserRoleRepository {
         });
     }
 
-    getAllBy(options: { hideUsers: Id[]; hideRoles: Id[] }): FutureData<UserRole[]> {
+    getAllBy(options: { hideUsers: Id[]; hideRoles: Id[]; localeCode: LocaleCode }): FutureData<UserRole[]> {
         return this.getAllUserRoles({ initialPage: 1, pageSize: 100 }).map(d2UserRoles => {
             return d2UserRoles
                 .filter(role => !options.hideRoles.includes(role.id))
@@ -75,7 +77,14 @@ export class UserRoleD2Repository implements UserRoleRepository {
                     return UserRole.create({
                         id: role.id,
                         name: role.displayName,
-                        description: role.description,
+                        /* DHIS2 translates displayName on its own, but not the description of a
+                         * userRole, so the app resolves that one from the translations. */
+                        description: getTranslatedProperty({
+                            translations: role.translations,
+                            property: "DESCRIPTION",
+                            localeCode: options.localeCode,
+                            fallback: role.description,
+                        }),
                         users: filteredUsers.map(user => ({ id: user.id, name: user.displayName })),
                     });
                 });
@@ -88,7 +97,13 @@ export class UserRoleD2Repository implements UserRoleRepository {
         const fetchByPage = (page: number): FutureData<D2ApiUserRole[]> => {
             return apiToFuture(
                 this.api.models.userRoles.get({
-                    fields: { id: true, displayName: true, description: true, users: { id: true, displayName: true } },
+                    fields: {
+                        id: true,
+                        displayName: true,
+                        description: true,
+                        translations: true,
+                        users: { id: true, displayName: true },
+                    },
                     page,
                     pageSize,
                 })
@@ -110,6 +125,7 @@ type D2ApiUserRole = {
     id: string;
     displayName: string;
     description: string;
+    translations: D2Translation[];
     users: Array<{
         id: string;
         displayName: string;
