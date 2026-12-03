@@ -40,7 +40,8 @@ export class CopyInUserUseCase {
         const pickedSource = _.pick(sourceUser, properties);
 
         // Custom merge logic to handle arrays
-        const customizer = (objValue: User[AccessElementsKeys], srcValue: User[AccessElementsKeys]) =>
+        type AccessElementItem = User[AccessElementsKeys][number];
+        const customizer = (objValue: AccessElementItem[], srcValue: AccessElementItem[]) =>
             _.unionWith(objValue, srcValue, _.isEqual);
 
         // Merge the picked properties into the target user using the custom merge function
