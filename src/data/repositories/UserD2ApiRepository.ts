@@ -1049,8 +1049,6 @@ const listFields = {
     },
 } as const;
 
-/* displayName only comes with the list query. Leaving translatedName out otherwise keeps refs from
- * other queries equal to the ones the forms build, which matters for the _.isEqual merges. */
 type D2NamedRef = { id: Id; name: string; displayName?: string };
 
 function toTranslatableRefs(refs: ReadonlyArray<D2NamedRef>): TranslatableRef[] {
