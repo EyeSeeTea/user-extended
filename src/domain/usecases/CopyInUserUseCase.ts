@@ -2,7 +2,7 @@ import _ from "lodash";
 import { FutureData } from "../entities/Future";
 import { User } from "../entities/User";
 import { AccessElements, UpdateStrategy, AccessElementsKeys, UserRepository } from "../repositories/UserRepository";
-import { Id } from "../entities/Ref";
+import { getId, Id } from "../entities/Ref";
 import { COPY_IN_USER_CHUNK_SIZE } from "../utils/limits";
 
 export class CopyInUserUseCase {
@@ -40,8 +40,9 @@ export class CopyInUserUseCase {
         const pickedSource = _.pick(sourceUser, properties);
 
         // Custom merge logic to handle arrays
-        const customizer = (objValue: User[AccessElementsKeys], srcValue: User[AccessElementsKeys]) =>
-            _.unionWith(objValue, srcValue, _.isEqual);
+        type AccessElementItem = User[AccessElementsKeys][number];
+        const customizer = (objValue: AccessElementItem[], srcValue: AccessElementItem[]) =>
+            _.unionBy(objValue, srcValue, getId);
 
         // Merge the picked properties into the target user using the custom merge function
         return _.mergeWith(targetUser, pickedSource, customizer);

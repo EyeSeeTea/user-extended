@@ -1,6 +1,7 @@
 import { Maybe } from "../../types/utils";
 import { Id } from "../../domain/entities/Ref";
 import _ from "lodash";
+import i18n from "../../utils/i18n";
 import { Pager } from "../../domain/entities/PaginatedResponse";
 
 export function filterAndSortItemWithUsers<T extends { name: string; users: { id: string }[] }>(options: {
@@ -54,4 +55,16 @@ export function createPagination<T>(records: T[], page: number, pageSize: number
     const endIndex = startIndex + pageSize;
     const pagedRecords = records.slice(startIndex, endIndex);
     return { objects: pagedRecords, pager };
+}
+
+type EntityColumnField = "name" | "description" | "users" | "owner";
+
+export function getEntityColumnLabel(field: EntityColumnField): string {
+    const labels: Readonly<Record<EntityColumnField, string>> = {
+        name: i18n.t("Name"),
+        description: i18n.t("Description"),
+        users: i18n.t("Users"),
+        owner: i18n.t("Owner"),
+    };
+    return labels[field];
 }
