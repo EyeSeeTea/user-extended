@@ -62,9 +62,14 @@ export function getAffectedUsers(users: User[], actionType: ActionType): User[] 
 
 function getSkippedMessage(actionType: ActionType, skippedCount: number): string {
     if (skippedCount === 0) return "";
-    return actionType === "disable"
-        ? i18n.t("{{count}} selected users are already disabled and will be skipped.", { count: skippedCount })
-        : i18n.t("{{count}} selected users are already enabled and will be skipped.", { count: skippedCount });
+    if (actionType === "disable") {
+        return skippedCount === 1
+            ? i18n.t("1 selected user is already disabled and will be skipped.")
+            : i18n.t("{{n}} selected users are already disabled and will be skipped.", { n: skippedCount });
+    }
+    return skippedCount === 1
+        ? i18n.t("1 selected user is already enabled and will be skipped.")
+        : i18n.t("{{n}} selected users are already enabled and will be skipped.", { n: skippedCount });
 }
 
 export function formatUserList(users: User[]) {
