@@ -136,12 +136,17 @@ export function allUsersBelongToAtLeastOneOrgUnit(users: User[], orgUnitIds: Id[
     return users.every(user => userWithinOrgUnits(user, orgUnitIds));
 }
 
-export function allUsersAreDisabled(users: User[]) {
-    return users.every(user => user.disabled);
+export function someUsersAreDisabled(users: User[]) {
+    return users.some(user => user.disabled);
 }
 
-export function allUsersAreActive(users: User[]) {
-    return users.every(user => !user.disabled);
+export function someUsersAreActive(users: User[]) {
+    return users.some(user => !user.disabled);
+}
+
+/** Users whose status differs from the target one: the only ones an enable/disable action changes. */
+export function getUsersToUpdateStatus(users: User[], options: { disabled: boolean }): User[] {
+    return users.filter(user => user.disabled !== options.disabled);
 }
 
 export type LocaleCode = string;

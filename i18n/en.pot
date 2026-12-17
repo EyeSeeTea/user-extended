@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-10-31T16:13:50.217Z\n"
-"PO-Revision-Date: 2026-10-31T16:13:50.219Z\n"
+"POT-Creation-Date: 2026-12-17T08:22:46.240Z\n"
+"PO-Revision-Date: 2026-12-17T08:22:46.240Z\n"
 
 msgid "Invalid response from server"
 msgstr ""
@@ -434,10 +434,10 @@ msgstr ""
 msgid "Only available if user has update access over the users"
 msgstr ""
 
-msgid "Only available for disabled users"
+msgid "Only available if some selected users are disabled"
 msgstr ""
 
-msgid "Only available for active users"
+msgid "Only available if some selected users are active"
 msgstr ""
 
 msgid "Only available if user has delete access over the users"
@@ -455,10 +455,10 @@ msgstr ""
 msgid "User has update access"
 msgstr ""
 
-msgid "Selected users are disabled"
+msgid "Some selected users are disabled"
 msgstr ""
 
-msgid "Selected users are active"
+msgid "Some selected users are active"
 msgstr ""
 
 msgid "User has delete access"
@@ -814,6 +814,16 @@ msgid ""
 "An email will be sent to the users with instructions to reset their "
 "password."
 msgstr ""
+
+msgid "{{count}} selected users are already disabled and will be skipped."
+msgid_plural "{{count}} selected users are already disabled and will be skipped."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{{count}} selected users are already enabled and will be skipped."
+msgid_plural "{{count}} selected users are already enabled and will be skipped."
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "{{actionSuccess}}. {{users}} {{remainingCount}}"
 msgstr ""

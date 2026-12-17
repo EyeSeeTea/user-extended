@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-10-31T16:13:50.217Z\n"
+"POT-Creation-Date: 2026-12-17T08:22:46.240Z\n"
 "PO-Revision-Date: 2018-10-25T09:02:35.143Z\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -450,11 +450,12 @@ msgstr ""
 "Disponível apenas se o usuário tiver acesso de atualização sobre os usuários"
 
 #, fuzzy
-msgid "Only available for disabled users"
-msgstr "Ações disponíveis para todos os usuários"
+msgid "Only available if some selected users are disabled"
+msgstr ""
+"Disponível apenas se o usuário tiver acesso de exclusão sobre os usuários"
 
 #, fuzzy
-msgid "Only available for active users"
+msgid "Only available if some selected users are active"
 msgstr "Ações disponíveis para todos os usuários"
 
 msgid "Only available if user has delete access over the users"
@@ -480,11 +481,11 @@ msgid "User has update access"
 msgstr "Usuários importados com sucesso"
 
 #, fuzzy
-msgid "Selected users are disabled"
+msgid "Some selected users are disabled"
 msgstr "Replicar usuário a partir da tabela"
 
 #, fuzzy
-msgid "Selected users are active"
+msgid "Some selected users are active"
 msgstr "Selecionar usuários"
 
 msgid "User has delete access"
@@ -849,6 +850,18 @@ msgid ""
 msgstr ""
 "Um e-mail será enviado aos usuários com instruções para redefinir sua senha."
 
+msgid "{{count}} selected users are already disabled and will be skipped."
+msgid_plural ""
+"{{count}} selected users are already disabled and will be skipped."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{{count}} selected users are already enabled and will be skipped."
+msgid_plural ""
+"{{count}} selected users are already enabled and will be skipped."
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "{{actionSuccess}}. {{users}} {{remainingCount}}"
 msgstr "{{actionSuccess}}. {{users}} {{remainingCount}}"
 
@@ -1072,6 +1085,10 @@ msgstr "Abrir na gestão de usuários"
 
 msgid " and {{overflow}} more..."
 msgstr " e mais {{overflow}}..."
+
+#, fuzzy
+#~ msgid "Only available for active users"
+#~ msgstr "Ações disponíveis para todos os usuários"
 
 #~ msgid "Value should be between {{min}} and {{max}}"
 #~ msgstr "O valor deve estar entre {{min}} e {{max}}"
