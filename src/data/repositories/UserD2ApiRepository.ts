@@ -3,7 +3,7 @@ import _ from "lodash";
 import { Future, FutureData } from "../../domain/entities/Future";
 import { OrgUnit } from "../../domain/entities/OrgUnit";
 import { Pager, PaginatedResponse } from "../../domain/entities/PaginatedResponse";
-import { Id, NamedRef } from "../../domain/entities/Ref";
+import { getTranslatedName, Id, NamedRef, TranslatableRef } from "../../domain/entities/Ref";
 import { Stats } from "../../domain/entities/Stats";
 import { User } from "../../domain/entities/User";
 import { ListOptions, UpdateStrategy, UserRepository } from "../../domain/repositories/UserRepository";
@@ -161,11 +161,7 @@ export class UserD2ApiRepository implements UserRepository {
             if (!idFilterValues || idFilterValues.length === 0) {
                 return apiToFuture(
                     this.api.models.users.get({
-                        fields: {
-                            ...fields,
-                            ...auditFields,
-                            userCredentials: { ...fields.userCredentials, ...auditFields },
-                        },
+                        fields: listFields,
                         page,
                         pageSize,
                         ...this.createCommonListQueryParams(options, is242Plus),
@@ -195,11 +191,7 @@ export class UserD2ApiRepository implements UserRepository {
 
                     return apiToFuture(
                         this.api.models.users.get({
-                            fields: {
-                                ...fields,
-                                ...auditFields,
-                                userCredentials: { ...fields.userCredentials, ...auditFields },
-                            },
+                            fields: listFields,
                             paging: false,
                             ...this.createCommonListQueryParams(chunkOptions, is242Plus),
                         })
@@ -808,16 +800,10 @@ export class UserD2ApiRepository implements UserRepository {
             twitter: user.twitter,
             lastUpdated: new Date(user.lastUpdated),
             created: new Date(user.created),
-            userGroups: _(user.userGroups)
-                .orderBy(ug => ug.name)
-                .value(),
+            userGroups: toTranslatableRefs(user.userGroups),
             username,
             apiUrl: `${this.api.baseUrl}/api/users/${user.id}.json`,
-            userRoles:
-                _(userRoles)
-                    .map(userRole => ({ id: userRole.id, name: userRole.name }))
-                    .orderBy(ur => ur.name)
-                    .value() || [],
+            userRoles: toTranslatableRefs(userRoles),
             lastLogin: lastLoginRaw ? new Date(lastLoginRaw) : undefined,
             status: disabled ? "Disabled" : "Active",
             disabled,
@@ -1048,6 +1034,29 @@ const fields = {
         accountExpiry: true,
     },
 } as const;
+
+/* The list also asks for displayName so the Users tab can show translated role and group names.
+ * `fields` stays without it: it also feeds the save prefetch and the user codec. */
+const listFields = {
+    ...fields,
+    ...auditFields,
+    userGroups: { ...fields.userGroups, displayName: true },
+    userRoles: { ...fields.userRoles, displayName: true },
+    userCredentials: {
+        ...fields.userCredentials,
+        ...auditFields,
+        userRoles: { ...fields.userCredentials.userRoles, displayName: true },
+    },
+} as const;
+
+type D2NamedRef = { id: Id; name: string; displayName?: string };
+
+function toTranslatableRefs(refs: ReadonlyArray<D2NamedRef>): TranslatableRef[] {
+    return _(refs)
+        .map(({ id, name, displayName }) => (displayName ? { id, name, translatedName: displayName } : { id, name }))
+        .orderBy(getTranslatedName)
+        .value();
+}
 
 /** POST /api/metadata defaults to mergeMode=REPLACE: the server nulls each owned property that the
  * payload omits. Request $owner, not a whitelist, to keep the properties the app does not map, such

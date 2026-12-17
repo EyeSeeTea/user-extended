@@ -1,7 +1,7 @@
 import _ from "lodash";
 import { Maybe } from "../../types/utils";
 import { OrgUnit } from "./OrgUnit";
-import { getId, Id, NamedRef } from "./Ref";
+import { getId, Id, TranslatableRef } from "./Ref";
 import { User } from "./User";
 
 export interface UserProps {
@@ -20,8 +20,8 @@ export interface UserProps {
     lastUpdated: Date;
     created: Date;
     apiUrl: string;
-    userRoles: NamedRef[];
-    userGroups: NamedRef[];
+    userRoles: TranslatableRef[];
+    userGroups: TranslatableRef[];
     organisationUnits: OrgUnit[];
     dataViewOrganisationUnits: OrgUnit[];
     searchOrganisationsUnits: OrgUnit[];
