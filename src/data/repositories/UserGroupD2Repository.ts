@@ -179,7 +179,8 @@ const translatedDescriptionCodec = Codec.interface({
 type TranslatedDescription = GetType<typeof translatedDescriptionCodec>;
 
 /* A locale code can carry a region (pt_BR), while translations are usually keyed by
- * language only, so the base language is tried too. */
+ * language only, so the base language is tried too. This is the app's own JSON convention,
+ * not DHIS2 metadata translations, so it does not follow the stricter rule in translations.ts */
 const LOCALE_SEPARATORS = /[_-]/;
 
 export function resolveUserGroupDescription(options: {

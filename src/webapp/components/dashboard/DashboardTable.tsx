@@ -19,6 +19,7 @@ import { DashboardFilters } from "./DashboardFilters";
 import { AppSettings } from "../../../domain/entities/AppSettings";
 import { isSuperAdmin, UserProps } from "../../../domain/entities/UserProps";
 import { DashboardColumnSetting } from "../../../domain/entities/DashboardColumn";
+import { getEntityColumnLabel } from "../../utils/table";
 
 type DashboardTableProps = {
     appSettings: AppSettings;
@@ -28,7 +29,7 @@ function generateTableConfig(dashboardColumns: DashboardColumnSetting[], user: U
     const allColumns: TableColumn<Dashboard>[] = dashboardColumns.map(columnSetting => {
         return {
             name: columnSetting.fieldName,
-            text: _.capitalize(columnSetting.fieldName),
+            text: getEntityColumnLabel(columnSetting.fieldName),
             getValue: (dashboard: Dashboard) => {
                 if (columnSetting.fieldName === "users") return buildEllipsizedList(dashboard.users);
                 if (columnSetting.fieldName === "owner") return dashboard.owner.name;
