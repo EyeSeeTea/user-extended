@@ -15,7 +15,7 @@ import { hasNativeUserGroupDescription } from "../../utils/d2-api";
 type DescriptionSource = { kind: "native" } | { kind: "attribute"; attributeId: string };
 
 export class UserGroupD2Repository implements UserGroupRepository {
-    constructor(private api: D2Api) {}
+    constructor(private api: D2Api, private version: string) {}
 
     getAll(): FutureData<UserGroup[]> {
         return apiToFuture(
@@ -74,26 +74,24 @@ export class UserGroupD2Repository implements UserGroupRepository {
         descriptionHasTranslations: boolean;
         localeCode: LocaleCode;
     }): FutureData<UserGroup[]> {
-        return Future.fromPromise(this.api.getVersion()).flatMap(version => {
-            const descriptionSource = getDescriptionSource(version, options.descriptionSource);
+        const descriptionSource = getDescriptionSource(this.version, options.descriptionSource);
 
-            return this.getAllUserGroups({ initialPage: 1, pageSize: 100, descriptionSource }).map(d2UserGroups => {
-                return d2UserGroups
-                    .filter(group => !options.hideGroups.includes(group.id))
-                    .map(group => {
-                        const filteredUsers = group.users.filter(user => !options.hideUsers.includes(user.id));
-                        return UserGroup.create({
-                            id: group.id,
-                            name: group.displayName,
-                            description: getDescription(group, {
-                                descriptionSource,
-                                hasTranslations: options.descriptionHasTranslations,
-                                localeCode: options.localeCode,
-                            }),
-                            users: filteredUsers.map(user => ({ id: user.id, name: user.displayName })),
-                        });
+        return this.getAllUserGroups({ initialPage: 1, pageSize: 100, descriptionSource }).map(d2UserGroups => {
+            return d2UserGroups
+                .filter(group => !options.hideGroups.includes(group.id))
+                .map(group => {
+                    const filteredUsers = group.users.filter(user => !options.hideUsers.includes(user.id));
+                    return UserGroup.create({
+                        id: group.id,
+                        name: group.displayName,
+                        description: getDescription(group, {
+                            descriptionSource,
+                            hasTranslations: options.descriptionHasTranslations,
+                            localeCode: options.localeCode,
+                        }),
+                        users: filteredUsers.map(user => ({ id: user.id, name: user.displayName })),
                     });
-            });
+                });
         });
     }
 
@@ -170,7 +168,7 @@ type D2ApiUserGroup = {
 
 /* The configured source is an opaque handle for the domain: here it is resolved as the id of
  * the metadata attribute holding the description, and only for instances without the native field. */
-function getDescriptionSource(version: string, configuredAttributeId: Maybe<string>): Maybe<DescriptionSource> {
+export function getDescriptionSource(version: string, configuredAttributeId: Maybe<string>): Maybe<DescriptionSource> {
     if (hasNativeUserGroupDescription(version)) return { kind: "native" };
 
     return configuredAttributeId ? { kind: "attribute", attributeId: configuredAttributeId } : undefined;

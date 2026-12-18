@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { resolveUserGroupDescription } from "../UserGroupD2Repository";
+import { getDescriptionSource, resolveUserGroupDescription } from "../UserGroupD2Repository";
 import { Maybe } from "../../../types/utils";
 
 const DEFAULT_DESCRIPTION = "Users of Abbs Project";
@@ -77,3 +77,32 @@ function resolve(options: { rawValue: Maybe<string>; hasTranslations?: boolean; 
         localeCode: options.localeCode ?? "en",
     });
 }
+
+const ATTRIBUTE_ID = "aBcDeFgHiJk";
+const VERSION_WITH_NATIVE_FIELD = "2.43.3";
+const VERSION_WITHOUT_NATIVE_FIELD = "2.42.7.1";
+
+describe("getDescriptionSource", () => {
+    describe("on an instance with the native description field", () => {
+        it("uses the native field", () => {
+            expect(getDescriptionSource(VERSION_WITH_NATIVE_FIELD, undefined)).toEqual({ kind: "native" });
+        });
+
+        it("uses the native field even when an attribute is still configured", () => {
+            expect(getDescriptionSource(VERSION_WITH_NATIVE_FIELD, ATTRIBUTE_ID)).toEqual({ kind: "native" });
+        });
+    });
+
+    describe("on an instance without the native description field", () => {
+        it("uses the configured attribute", () => {
+            expect(getDescriptionSource(VERSION_WITHOUT_NATIVE_FIELD, ATTRIBUTE_ID)).toEqual({
+                kind: "attribute",
+                attributeId: ATTRIBUTE_ID,
+            });
+        });
+
+        it("has no source when no attribute is configured", () => {
+            expect(getDescriptionSource(VERSION_WITHOUT_NATIVE_FIELD, undefined)).toBeUndefined();
+        });
+    });
+});
