@@ -158,7 +158,7 @@ export const UsersSelectedModal: React.FC<UsersSelectedModalProps> = ({
                     }
                 ),
                 skippedMessage,
-            ]).join(" ")}
+            ]).join("\n")}
             saveText={i18n.t("Confirm")}
         />
     );
