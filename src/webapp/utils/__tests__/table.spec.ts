@@ -1,5 +1,5 @@
-import { describe, it, expect } from "vitest";
-import { filterAndSortItemWithUsers } from "../table";
+import { describe, it, expect, vi } from "vitest";
+import { filterAndSortItemWithUsers, getEntityColumnLabel } from "../table";
 import { Maybe } from "../../../types/utils";
 
 type Item = { name: string; description: Maybe<string>; users: { id: string }[] };
@@ -51,6 +51,23 @@ describe("filterAndSortItemWithUsers", () => {
             searchFields: options.searchFields,
         });
     }
+});
+
+/* Marks every translated text, so a label that skips i18n (like a capitalized field
+ * name) is told apart from one that goes through it. */
+vi.mock("../../../utils/i18n", () => ({
+    default: { t: (text: string) => `translated:${text}` },
+}));
+
+describe("getEntityColumnLabel", () => {
+    it.each([
+        ["name", "translated:Name"],
+        ["description", "translated:Description"],
+        ["users", "translated:Users"],
+        ["owner", "translated:Owner"],
+    ] as const)("translates the %s header", (field, expected) => {
+        expect(getEntityColumnLabel(field)).toBe(expected);
+    });
 });
 
 function names(items: Item[]): string[] {

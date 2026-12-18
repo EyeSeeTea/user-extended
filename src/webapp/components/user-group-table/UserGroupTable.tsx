@@ -26,8 +26,9 @@ import { isSuperAdmin, UserProps } from "../../../domain/entities/UserProps";
 import { AppSettings } from "../../../domain/entities/AppSettings";
 import { GroupColumnSetting } from "../../../domain/entities/GroupColumn";
 import { useUserGroups } from "./useUserGroups";
-import { createPagination, filterAndSortItemWithUsers } from "../../utils/table";
+
 import { useHasNativeUserGroupDescription } from "../../hooks/userHooks";
+import { createPagination, filterAndSortItemWithUsers, getEntityColumnLabel } from "../../utils/table";
 
 function generateTableConfig(options: {
     currentPageSize: number;
@@ -39,7 +40,7 @@ function generateTableConfig(options: {
     const allColumns: TableColumn<UserGroup>[] = columnsPreference.map(columnSetting => {
         return {
             name: columnSetting.fieldName,
-            text: _.capitalize(columnSetting.fieldName),
+            text: getEntityColumnLabel(columnSetting.fieldName),
             getValue: (userGroup: UserGroup) => {
                 if (columnSetting.fieldName === "users") return buildEllipsizedList(userGroup.users);
                 if (columnSetting.fieldName === "description") return userGroup.description ?? "";

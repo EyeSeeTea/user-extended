@@ -94,6 +94,21 @@ describe("ExportUsersUseCase", () => {
         verify(userRepositoryMock.listAll(deepEqual(filterOptions))).once();
     });
 
+    /* The Users tab shows the translated name, but the CSV import matches roles and
+     * groups by name: exporting the translation would break re-importing the file. */
+    describe("users whose roles and groups carry a translated name", () => {
+        it.each([
+            ["csv", usersExportCSVBlob],
+            ["json", usersExportJSONBlob],
+        ] as const)("exports the canonical names in %s", async (format, expectedBlob) => {
+            givenUsersToExport(filterOptions, translatedUserToExport);
+
+            const { blob } = await exportUsersUseCase.execute({ ...exportOptions, format }).toPromise();
+
+            expect(await readBlobAsText(blob)).toEqual(await readBlobAsText(expectedBlob));
+        });
+    });
+
     describe("hidden users in app settings", () => {
         it("should exclude them when the current user is not a super admin", async () => {
             givenCurrentUser(NON_SUPER_ADMIN_AUTHORITIES);
@@ -142,8 +157,14 @@ const SUPER_ADMIN_AUTHORITIES = ["ALL"];
 const NON_SUPER_ADMIN_AUTHORITIES = ["F_USER_ADD"];
 const HIDDEN_USER_IDS = ["hidden-user-id"];
 
-function givenUsersToExport(expectedOptions: ListOptions): void {
-    const users = [userToExport as UserProps];
+const translatedUserToExport: Partial<UserProps> = {
+    ...userToExport,
+    userRoles: userToExport.userRoles?.map(role => ({ ...role, translatedName: `${role.name} (es)` })),
+    userGroups: userToExport.userGroups?.map(group => ({ ...group, translatedName: `${group.name} (es)` })),
+};
+
+function givenUsersToExport(expectedOptions: ListOptions, user: Partial<UserProps> = userToExport): void {
+    const users = [user as UserProps];
     when(userRepositoryMock.listAll(deepEqual(expectedOptions))).thenReturn(
         Future.success(users.map(u => User.createExisted(u).getOrThrow()))
     );
