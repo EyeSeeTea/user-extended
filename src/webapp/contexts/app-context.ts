@@ -8,6 +8,7 @@ export interface AppContextState {
     d2: any;
     currentUser: UserProps;
     compositionRoot: CompositionRoot;
+    version: string;
 }
 
 export const AppContext = React.createContext<AppContextState | null>(null);

@@ -24,9 +24,10 @@ export interface AppProps {
     d2: D2;
     instance: Instance;
     keyUiLocale: string;
+    version: string;
 }
 
-export const App: React.FC<AppProps> = React.memo(function App({ api, d2, instance, keyUiLocale }) {
+export const App: React.FC<AppProps> = React.memo(function App({ api, d2, instance, keyUiLocale, version }) {
     const [showShareButton, setShowShareButton] = useState(false);
     const [loading, setLoading] = useState(true);
     const [appContext, setAppContext] = useState<AppContextState | null>(null);
@@ -50,20 +51,20 @@ export const App: React.FC<AppProps> = React.memo(function App({ api, d2, instan
     useEffect(() => {
         async function setup() {
             const storageName = (process.env.REACT_APP_STORAGE as Maybe<SettingsStorageType>) || "dataStore";
-            const compositionRoot = getCompositionRoot(instance, storageName);
+            const compositionRoot = getCompositionRoot(instance, storageName, version);
             const { data: currentUser } = await compositionRoot.users.getCurrent().runAsync();
             if (!currentUser) throw new Error("User not logged in");
 
             const isShareButtonVisible = _(appConfig).get("appearance.showShareButton") || false;
 
             // TODO: Remove d2
-            setAppContext({ d2, api, currentUser, compositionRoot });
+            setAppContext({ d2, api, currentUser, compositionRoot, version });
             setUsername(currentUser.username);
             setShowShareButton(isShareButtonVisible);
             setLoading(false);
         }
         setup();
-    }, [d2, api, instance]);
+    }, [d2, api, instance, version]);
 
     if (loading) return null;
 

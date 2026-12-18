@@ -1,8 +1,17 @@
 declare module "d2/lib/d2" {
     import { LegacyD2I18n } from "./d2-legacy-i18n";
 
+    interface D2SystemInfo {
+        version: string;
+    }
+
+    interface D2System {
+        systemInfo: D2SystemInfo;
+    }
+
     interface D2 {
         i18n: LegacyD2I18n;
+        system: D2System;
         [key: string]: any;
     }
 

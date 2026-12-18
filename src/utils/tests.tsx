@@ -66,12 +66,14 @@ export function getTestContext() {
     // Mock api was working with axios but not with fetch
     const { api } = getMockApi();
     const instance = new Instance({ url: "http://localhost:8080" });
+    const version = "2.43.3";
     const context = {
         api: api,
         d2: getTestD2(),
         currentUser: getTestUser(),
         config: getTestConfig(),
-        compositionRoot: getCompositionRoot(instance, "dataStore"),
+        compositionRoot: getCompositionRoot(instance, "dataStore", version),
+        version,
     };
 
     return { api, context };

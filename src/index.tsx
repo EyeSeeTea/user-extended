@@ -74,6 +74,9 @@ async function main() {
                     : undefined,
         });
 
+        const version = d2.system.systemInfo.version;
+        if (!version) throw new Error("DHIS2 version is missing from the instance system info");
+
         const instance = new Instance({ url: baseUrl });
         const api = getD2ApiFromInstance(instance);
 
@@ -90,7 +93,7 @@ async function main() {
 
         ReactDOM.render(
             <Provider config={config} plugin={false} parentAlertsAdd={() => {}} showAlertsInPlugin={false}>
-                <App api={api} d2={d2} instance={instance} keyUiLocale={userSettings.keyUiLocale} />
+                <App api={api} d2={d2} instance={instance} keyUiLocale={userSettings.keyUiLocale} version={version} />
             </Provider>,
             document.getElementById("root")
         );
