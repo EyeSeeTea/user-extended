@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-11-03T17:06:17.909Z\n"
+"POT-Creation-Date: 2026-12-17T08:36:07.798Z\n"
 "PO-Revision-Date: 2018-10-25T09:02:35.143Z\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -438,10 +438,10 @@ msgstr ""
 msgid "Only available if user has update access over the users"
 msgstr ""
 
-msgid "Only available for disabled users"
+msgid "Only available if some selected users are disabled"
 msgstr ""
 
-msgid "Only available for active users"
+msgid "Only available if some selected users are active"
 msgstr ""
 
 msgid "Only available if user has delete access over the users"
@@ -459,11 +459,11 @@ msgstr ""
 msgid "User has update access"
 msgstr ""
 
-msgid "Selected users are disabled"
-msgstr "Los usuarios seleccionados están desactivados"
+msgid "Some selected users are disabled"
+msgstr ""
 
-msgid "Selected users are active"
-msgstr "Los usuarios seleccionados están activos"
+msgid "Some selected users are active"
+msgstr ""
 
 #, fuzzy
 msgid "User has delete access"
@@ -850,6 +850,18 @@ msgid ""
 msgstr ""
 "Se enviará un correo electrónico a los usuarios con instrucciones para "
 "restablecer su contraseña."
+
+msgid "1 selected user is already disabled and will be skipped."
+msgstr ""
+
+msgid "{{n}} selected users are already disabled and will be skipped."
+msgstr ""
+
+msgid "1 selected user is already enabled and will be skipped."
+msgstr ""
+
+msgid "{{n}} selected users are already enabled and will be skipped."
+msgstr ""
 
 msgid "{{actionSuccess}}. {{users}} {{remainingCount}}"
 msgstr "{{actionSuccess}}. {{users}} {{remainingCount}}"

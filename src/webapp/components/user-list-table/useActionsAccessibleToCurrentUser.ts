@@ -5,8 +5,8 @@ import {
     isSuperAdmin,
     allUsersHaveEmail,
     allUsersHaveAllSpecifiedAccesses,
-    allUsersAreDisabled,
-    allUsersAreActive,
+    someUsersAreDisabled,
+    someUsersAreActive,
     hasReplicateAuthority,
     userOrgUnitIds,
     allUsersBelongToAtLeastOneOrgUnit,
@@ -98,10 +98,11 @@ function validateRuleAccess(args: {
                 return allUsersHaveAllSpecifiedAccesses(users, ["update"]);
             case UserActionRule.DELETE_ACCESS:
                 return allUsersHaveAllSpecifiedAccesses(users, ["delete"]);
+            // Mixed selections are allowed: the action only applies to the users that need the change
             case UserActionRule.USER_IS_DISABLED:
-                return allUsersAreDisabled(users);
+                return someUsersAreDisabled(users);
             case UserActionRule.USER_IS_NOT_DISABLED:
-                return allUsersAreActive(users);
+                return someUsersAreActive(users);
             case UserActionRule.REPLICATE_AUTHORITY:
                 return hasReplicateAuthority(currentUser);
             default:
