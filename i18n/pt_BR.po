@@ -449,14 +449,11 @@ msgid "Only available if user has update access over the users"
 msgstr ""
 "Disponível apenas se o usuário tiver acesso de atualização sobre os usuários"
 
-#, fuzzy
 msgid "Only available if some selected users are disabled"
 msgstr ""
-"Disponível apenas se o usuário tiver acesso de exclusão sobre os usuários"
 
-#, fuzzy
 msgid "Only available if some selected users are active"
-msgstr "Ações disponíveis para todos os usuários"
+msgstr ""
 
 msgid "Only available if user has delete access over the users"
 msgstr ""
@@ -480,13 +477,11 @@ msgstr ""
 msgid "User has update access"
 msgstr "Usuários importados com sucesso"
 
-#, fuzzy
 msgid "Some selected users are disabled"
-msgstr "Replicar usuário a partir da tabela"
+msgstr ""
 
-#, fuzzy
 msgid "Some selected users are active"
-msgstr "Selecionar usuários"
+msgstr ""
 
 msgid "User has delete access"
 msgstr "Usuário tem acesso de exclusão"
@@ -871,9 +866,8 @@ msgid ""
 msgstr ""
 "Um e-mail será enviado aos usuários com instruções para redefinir sua senha."
 
-#, fuzzy
 msgid "1 selected user is already disabled and will be skipped."
-msgstr "Replicar usuário a partir da tabela"
+msgstr ""
 
 msgid "{{n}} selected users are already disabled and will be skipped."
 msgstr ""
@@ -1107,10 +1101,6 @@ msgstr "Abrir na gestão de usuários"
 
 msgid " and {{overflow}} more..."
 msgstr " e mais {{overflow}}..."
-
-#, fuzzy
-#~ msgid "Only available for active users"
-#~ msgstr "Ações disponíveis para todos os usuários"
 
 #~ msgid "Value should be between {{min}} and {{max}}"
 #~ msgstr "O valor deve estar entre {{min}} e {{max}}"

@@ -444,13 +444,11 @@ msgstr "مخفي"
 msgid "Only available if user has update access over the users"
 msgstr "متاح فقط إذا كان لدى المستخدم حق الوصول للتحديث على المستخدمين"
 
-#, fuzzy
 msgid "Only available if some selected users are disabled"
-msgstr "متاح فقط إذا كان لدى المستخدم حق الوصول للحذف على المستخدمين"
+msgstr ""
 
-#, fuzzy
 msgid "Only available if some selected users are active"
-msgstr "الإجراءات المتاحة لجميع المستخدمين"
+msgstr ""
 
 msgid "Only available if user has delete access over the users"
 msgstr "متاح فقط إذا كان لدى المستخدم حق الوصول للحذف على المستخدمين"
@@ -471,13 +469,11 @@ msgstr ""
 msgid "User has update access"
 msgstr "تم استيراد المستخدمين بنجاح"
 
-#, fuzzy
 msgid "Some selected users are disabled"
-msgstr "تكرار المستخدم من الجدول"
+msgstr ""
 
-#, fuzzy
 msgid "Some selected users are active"
-msgstr "اختر المستخدمين"
+msgstr ""
 
 msgid "User has delete access"
 msgstr "المستخدم لديه حق الوصول للحذف"
@@ -863,9 +859,8 @@ msgid ""
 msgstr ""
 "سيتم إرسال بريد إلكتروني إلى المستخدمين مع تعليمات إعادة تعيين كلمة المرور."
 
-#, fuzzy
 msgid "1 selected user is already disabled and will be skipped."
-msgstr "تكرار المستخدم من الجدول"
+msgstr ""
 
 msgid "{{n}} selected users are already disabled and will be skipped."
 msgstr ""
@@ -1094,10 +1089,6 @@ msgstr "فتح في إدارة المستخدمين"
 
 msgid " and {{overflow}} more..."
 msgstr " و{{overflow}} المزيد..."
-
-#, fuzzy
-#~ msgid "Only available for active users"
-#~ msgstr "الإجراءات المتاحة لجميع المستخدمين"
 
 #, fuzzy
 #~ msgid "Show \"Show only users assigned to my organization unit and below\""
