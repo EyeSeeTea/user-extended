@@ -127,7 +127,7 @@ export const UsersSelectedModal: React.FC<UsersSelectedModalProps> = ({
                 onSuccessAction();
             }, onErrorAction);
         } else if (isStatusAction(actionType)) {
-            compositionRoot.users.saveStatus(affectedUsers, { disabled: actionType === "disable" }).run(() => {
+            compositionRoot.users.saveStatus(users, { disabled: actionType === "disable" }).run(() => {
                 onSuccessAction();
             }, onErrorAction);
         } else if (actionType === "reset_password") {
