@@ -655,6 +655,9 @@ msgstr "URL da API"
 msgid "User group description"
 msgstr "Descrição"
 
+msgid "Description in JSON format with translations"
+msgstr ""
+
 msgid "Attribute in JSON format with translations"
 msgstr ""
 
@@ -664,10 +667,28 @@ msgid ""
 msgstr ""
 
 msgid ""
+"The Description field of the user group is read as a JSON with translations, "
+"shown in the database language of each user. Without a translation for that "
+"language it falls back to the default of the JSON, and a plain text value "
+"leaves the Description column empty."
+msgstr ""
+
+msgid ""
 "The value of the attribute is read as a JSON with translations, shown in the "
 "database language of each user. Without a translation for that language it "
 "falls back to the default of the JSON, and a plain text value leaves the "
 "Description column empty."
+msgstr ""
+
+msgid "The description comes from the Description field of the user group."
+msgstr ""
+
+msgid ""
+"The attribute configured as the description is no longer used. Its content "
+"has to be migrated by hand to the Description field of each user group."
+msgstr ""
+
+msgid "Do not show this message again"
 msgstr ""
 
 msgid ""

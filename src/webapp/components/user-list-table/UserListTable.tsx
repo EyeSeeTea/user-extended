@@ -18,7 +18,7 @@ import FileCopyIcon from "@material-ui/icons/FileCopy";
 import _ from "lodash";
 import React, { useCallback, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Id, NamedRef } from "../../../domain/entities/Ref";
+import { getTranslatedName, Id, TranslatableRef } from "../../../domain/entities/Ref";
 import { User } from "../../../domain/entities/User";
 import {
     UserListFilters,
@@ -747,8 +747,8 @@ export interface UserListTableProps extends Pick<ObjectsTableProps<User>, "loadi
 }
 
 //FIMXE: move to another file
-export function buildEllipsizedList(items: NamedRef[], limit = 3) {
-    const names = items.map(item => item.name);
+export function buildEllipsizedList(items: TranslatableRef[], limit = 3) {
+    const names = items.map(getTranslatedName);
     const overflow = items.length - limit;
     const hasOverflow = overflow > 0;
 

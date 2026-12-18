@@ -1,4 +1,3 @@
-import _ from "lodash";
 import React from "react";
 import i18n from "../../../utils/i18n";
 import { UserRole } from "../../../domain/entities/UserRole";
@@ -19,7 +18,7 @@ import { RoleColumnSetting } from "../../../domain/entities/RoleColumn";
 import { isSuperAdmin, UserProps } from "../../../domain/entities/UserProps";
 import { AppSettings } from "../../../domain/entities/AppSettings";
 import { useUserRoles } from "./useUserRoles";
-import { createPagination, filterAndSortItemWithUsers } from "../../utils/table";
+import { createPagination, filterAndSortItemWithUsers, getEntityColumnLabel } from "../../utils/table";
 
 function generateTableConfig(
     currentPageSize: number,
@@ -29,7 +28,7 @@ function generateTableConfig(
     const allColumns: TableColumn<UserRole>[] = roleColumns.map(columnSetting => {
         return {
             name: columnSetting.fieldName,
-            text: _.capitalize(columnSetting.fieldName),
+            text: getEntityColumnLabel(columnSetting.fieldName),
             getValue: (userRole: UserRole) => {
                 if (columnSetting.fieldName === "users") return buildEllipsizedList(userRole.users);
                 return userRole[columnSetting.fieldName];
