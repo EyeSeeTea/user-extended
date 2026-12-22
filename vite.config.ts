@@ -29,6 +29,9 @@ function jsxInJsPlugin() {
     };
 }
 
+// Vite inlines these in the public bundle. Never add credentials here.
+const publicEnvVars: string[] = [];
+
 const config = defineConfig(({ mode }) => {
     const env = { ...process.env, ...loadEnv(mode, process.cwd()) };
     const proxyConfig = getProxy(env);
@@ -89,6 +92,7 @@ const config = defineConfig(({ mode }) => {
             port: parseInt(env.VITE_PORT || "8081", 10),
             proxy: proxyConfig,
         },
+        envPrefix: publicEnvVars,
     };
 });
 
