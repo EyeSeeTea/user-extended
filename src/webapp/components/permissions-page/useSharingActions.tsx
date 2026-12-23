@@ -120,9 +120,9 @@ function getRuleLabel(rule: UserActionRule): string {
         case UserActionRule.UPDATE_ACCESS:
             return i18n.t("Only available if user has update access over the users");
         case UserActionRule.USER_IS_DISABLED:
-            return i18n.t("Only available for disabled users");
+            return i18n.t("Only available if some selected users are disabled");
         case UserActionRule.USER_IS_NOT_DISABLED:
-            return i18n.t("Only available for active users");
+            return i18n.t("Only available if some selected users are active");
         case UserActionRule.DELETE_ACCESS:
             return i18n.t("Only available if user has delete access over the users");
         case UserActionRule.REPLICATE_AUTHORITY:
@@ -141,9 +141,9 @@ function getRuleCriteriaLabel(rule: UserActionRule): string {
         case UserActionRule.UPDATE_ACCESS:
             return i18n.t("User has update access");
         case UserActionRule.USER_IS_DISABLED:
-            return i18n.t("Selected users are disabled");
+            return i18n.t("Some selected users are disabled");
         case UserActionRule.USER_IS_NOT_DISABLED:
-            return i18n.t("Selected users are active");
+            return i18n.t("Some selected users are active");
         case UserActionRule.DELETE_ACCESS:
             return i18n.t("User has delete access");
         case UserActionRule.REPLICATE_AUTHORITY:

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-11-03T17:06:17.909Z\n"
+"POT-Creation-Date: 2026-12-17T08:36:07.798Z\n"
 "PO-Revision-Date: 2018-10-25T09:02:35.143Z\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -455,13 +455,11 @@ msgstr ""
 "Disponible uniquement si l'utilisateur a un accès de mise à jour sur les "
 "utilisateurs"
 
-#, fuzzy
-msgid "Only available for disabled users"
-msgstr "Actions disponibles pour tous les utilisateurs"
+msgid "Only available if some selected users are disabled"
+msgstr ""
 
-#, fuzzy
-msgid "Only available for active users"
-msgstr "Actions disponibles pour tous les utilisateurs"
+msgid "Only available if some selected users are active"
+msgstr ""
 
 msgid "Only available if user has delete access over the users"
 msgstr ""
@@ -486,13 +484,11 @@ msgstr ""
 msgid "User has update access"
 msgstr "Utilisateurs importés avec succès"
 
-#, fuzzy
-msgid "Selected users are disabled"
-msgstr "Répliquer l'utilisateur à partir du tableau"
+msgid "Some selected users are disabled"
+msgstr ""
 
-#, fuzzy
-msgid "Selected users are active"
-msgstr "Sélectionner des utilisateurs"
+msgid "Some selected users are active"
+msgstr ""
 
 msgid "User has delete access"
 msgstr "L'utilisateur a un accès de suppression"
@@ -877,6 +873,18 @@ msgid ""
 msgstr ""
 "Un e-mail sera envoyé aux utilisateurs avec des instructions pour "
 "réinitialiser leur mot de passe."
+
+msgid "1 selected user is already disabled and will be skipped."
+msgstr ""
+
+msgid "{{n}} selected users are already disabled and will be skipped."
+msgstr ""
+
+msgid "1 selected user is already enabled and will be skipped."
+msgstr ""
+
+msgid "{{n}} selected users are already enabled and will be skipped."
+msgstr ""
 
 msgid "{{actionSuccess}}. {{users}} {{remainingCount}}"
 msgstr "{{actionSuccess}}. {{users}} {{remainingCount}}"
