@@ -6,6 +6,7 @@ import { InfoOutlined as InfoOutlinedIcon } from "@material-ui/icons";
 
 import { useAppContext } from "../../contexts/app-context";
 import { User } from "../../../domain/entities/User";
+import { getUsersToUpdateStatus } from "../../../domain/entities/UserProps";
 import i18n from "../../../utils/i18n";
 
 export type UsersSelectedModalProps = {
@@ -50,6 +51,27 @@ function getMessagesByActionType(actionType: ActionType): {
     }
 }
 
+function isStatusAction(actionType: ActionType): actionType is "enable" | "disable" {
+    return actionType === "enable" || actionType === "disable";
+}
+
+/** For enable/disable, only the users not already in the target status are affected. */
+export function getAffectedUsers(users: User[], actionType: ActionType): User[] {
+    return isStatusAction(actionType) ? getUsersToUpdateStatus(users, { disabled: actionType === "disable" }) : users;
+}
+
+function getSkippedMessage(actionType: ActionType, skippedCount: number): string {
+    if (skippedCount === 0) return "";
+    if (actionType === "disable") {
+        return skippedCount === 1
+            ? i18n.t("1 selected user is already disabled and will be skipped.")
+            : i18n.t("{{n}} selected users are already disabled and will be skipped.", { n: skippedCount });
+    }
+    return skippedCount === 1
+        ? i18n.t("1 selected user is already enabled and will be skipped.")
+        : i18n.t("{{n}} selected users are already enabled and will be skipped.", { n: skippedCount });
+}
+
 export function formatUserList(users: User[]) {
     const firstThreeUsers = _(users).take(3).value();
     const remainingUsersCount = users.length - firstThreeUsers.length;
@@ -77,14 +99,16 @@ export const UsersSelectedModal: React.FC<UsersSelectedModalProps> = ({
 
     const messages = getMessagesByActionType(actionType);
 
-    const firstThreeUsers = getFirstThreeUserNames(users);
+    const affectedUsers = React.useMemo(() => getAffectedUsers(users, actionType), [users, actionType]);
+    const skippedMessage = getSkippedMessage(actionType, users.length - affectedUsers.length);
+    const firstThreeUsers = getFirstThreeUserNames(affectedUsers);
 
     const onSuccessAction = () => {
         snackbar.success(
             i18n.t("{{actionSuccess}}. {{users}} {{remainingCount}}", {
                 actionSuccess: messages.success,
                 users: firstThreeUsers.join(", "),
-                remainingCount: formatUserList(users),
+                remainingCount: formatUserList(affectedUsers),
             })
         );
         onSuccess();
@@ -102,7 +126,7 @@ export const UsersSelectedModal: React.FC<UsersSelectedModalProps> = ({
             compositionRoot.users.remove(users.map(user => user.id)).run(() => {
                 onSuccessAction();
             }, onErrorAction);
-        } else if (actionType === "disable" || actionType === "enable") {
+        } else if (isStatusAction(actionType)) {
             compositionRoot.users.saveStatus(users, { disabled: actionType === "disable" }).run(() => {
                 onSuccessAction();
             }, onErrorAction);
@@ -124,14 +148,17 @@ export const UsersSelectedModal: React.FC<UsersSelectedModalProps> = ({
                     {messages.help && <InfoOutlinedIcon fontSize="small" color="primary" titleAccess={messages.help} />}
                 </Box>
             }
-            description={i18n.t(
-                "Are you sure you want to {{actionDescription}} the selected users? {{users}} {{remainingCount}}",
-                {
-                    actionDescription: messages.description,
-                    users: firstThreeUsers.join(", "),
-                    remainingCount: formatUserList(users),
-                }
-            )}
+            description={_.compact([
+                i18n.t(
+                    "Are you sure you want to {{actionDescription}} the selected users? {{users}} {{remainingCount}}",
+                    {
+                        actionDescription: messages.description,
+                        users: firstThreeUsers.join(", "),
+                        remainingCount: formatUserList(affectedUsers),
+                    }
+                ),
+                skippedMessage,
+            ]).join("\n")}
             saveText={i18n.t("Confirm")}
         />
     );

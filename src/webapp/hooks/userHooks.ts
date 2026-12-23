@@ -15,6 +15,7 @@ import { Maybe } from "../../types/utils";
 import { useAppSettingsContext } from "../contexts/AppSettingsProvider";
 import { Column } from "../../domain/entities/UserColumn";
 import { UserProps } from "../../domain/entities/UserProps";
+import { hasNativeUserGroupDescription } from "../../utils/d2-api";
 
 type UseSaveUsersOrgUnitsProps = { onSuccess: () => void };
 type UseExportUsersProps = {
@@ -201,20 +202,13 @@ export const useExportUsers = (props: UseExportUsersProps) => {
     };
 };
 
-/** Instance DHIS2 version string (e.g. "2.42.1"). Undefined while loading or on error. */
-export function useDhis2Version(): string | undefined {
-    const { compositionRoot } = useAppContext();
-    const [version, setVersion] = React.useState<string | undefined>(undefined);
+/** Instance DHIS2 version string (e.g. "2.42.1"), resolved once at startup. */
+export function useDhis2Version(): string {
+    return useAppContext().version;
+}
 
-    React.useEffect(() => {
-        const cancel = compositionRoot.instance.getVersion().run(
-            v => setVersion(v),
-            () => setVersion(undefined)
-        );
-        return () => cancel();
-    }, [compositionRoot.instance]);
-
-    return version;
+export function useHasNativeUserGroupDescription(): boolean {
+    return hasNativeUserGroupDescription(useDhis2Version());
 }
 
 export const useColumnsPreferences = (props: UseVisibleColumnsProps) => {

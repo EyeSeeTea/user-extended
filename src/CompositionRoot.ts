@@ -61,7 +61,7 @@ import { UserGroupDescriptionSourceD2Repository } from "./data/repositories/User
 
 export type SettingsStorageType = "dataStore" | "constants";
 
-export function getCompositionRoot(instance: Instance, storageType: SettingsStorageType) {
+export function getCompositionRoot(instance: Instance, storageType: SettingsStorageType, version: string) {
     const api = getD2ApiFromInstance(instance);
     const instanceRepository = new InstanceD2ApiRepository(instance);
     const userRepository = new UserD2ApiRepository(instance);
@@ -71,7 +71,7 @@ export function getCompositionRoot(instance: Instance, storageType: SettingsStor
     const appSettingsRepository =
         storageType === "dataStore" ? new AppSettingsD2Repository(api) : new AppSettingsD2ConstantRepository(api);
     const userAndUserGroupsSearchRepository = new UserSearchD2Repository(api);
-    const userGroupRepository = new UserGroupD2Repository(api);
+    const userGroupRepository = new UserGroupD2Repository(api, version);
     const userRoleRepository = new UserRoleD2Repository(api);
     const dashboardRepository = new DashboardD2Repository(api);
     const userColumnRepository = new UserColumnD2Repository(instance);
